@@ -1,14 +1,15 @@
 'use client';
 
-import { Suspense, useCallback, useEffect } from 'react';
+import { Suspense, useCallback, useEffect, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
 import { OverviewTab } from '@/components/dashboard/overview/OverviewTab';
 import { LeftRail } from '@/components/dashboard/shared/LeftRail';
+import { Tabs } from '@/components/dashboard/shared/Tabs';
 import { TopHeader } from '@/components/dashboard/shared/TopHeader';
 import { ToolsTab } from '@/components/dashboard/tools/ToolsTab';
 import { useDashboardMockState } from '@/hooks/useDashboardMockState';
-import type { ActiveTab } from '@/lib/types';
+import type { ActiveTab, TableMetricView } from '@/lib/types';
 
 export function DashboardPrototype() {
   return (
@@ -45,6 +46,7 @@ function DashboardPrototypeContent() {
       setTimerLinkedAtmosphere
     }
   } = useDashboardMockState();
+  const [tableMetricView, setTableMetricView] = useState<TableMetricView>('option1_accuracy');
 
   const queryView: ActiveTab = searchParams.get('view') === 'tools' ? 'tools' : 'overview';
 
@@ -72,17 +74,20 @@ function DashboardPrototypeContent() {
 
   return (
     <div className="app-shell">
-      <LeftRail />
+      <LeftRail selectedTableMetricView={tableMetricView} onTableMetricViewChange={setTableMetricView} />
       <main className="dashboard-main">
         <TopHeader
           classContext={state.classContext}
-          activeTab={state.activeTab}
-          onTabChange={handleTabChange}
           showDateRange={state.activeTab === 'overview'}
         />
+        <Tabs activeTab={state.activeTab} onChange={handleTabChange} />
 
         {state.activeTab === 'overview' ? (
-          <OverviewTab classContext={state.classContext} students={state.students} />
+          <OverviewTab
+            classContext={state.classContext}
+            students={state.students}
+            tableMetricView={tableMetricView}
+          />
         ) : (
           <ToolsTab
             state={state}

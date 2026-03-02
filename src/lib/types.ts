@@ -1,8 +1,21 @@
 export type ActiveTab = 'overview' | 'tools';
+export type TableMetricView =
+  | 'option1_accuracy'
+  | 'option2_recent_quiz'
+  | 'option3_accuracy_and_recent_quiz'
+  | 'option4_percentile';
 
 export type StudentStudyStatus = 'falling' | 'track' | 'high';
 
 export type ToolType = 'atmosphere' | 'noise' | 'selector' | 'timer';
+
+export interface StudentWeeklySkillAccuracy {
+  reading: number[];
+  listening: number[];
+  writing: number[];
+  grammar: number[];
+  vocabulary: number[];
+}
 
 export interface Student {
   id: string;
@@ -11,6 +24,10 @@ export interface Student {
   level: string;
   lastCompleted: string;
   lessons: number;
+  overallAccuracy: number;
+  lessonQuizAccuracy: Array<number | null>;
+  weeklyAccuracyAll: number[];
+  weeklyAccuracyBySkill: StudentWeeklySkillAccuracy;
   studyTime: string;
   lastSeen: string;
   present: boolean;
@@ -23,6 +40,7 @@ export interface ClassContext {
   subject: string;
   grade: string;
   startDate: string;
+  inviteCode: string;
 }
 
 export interface AtmosphereState {
